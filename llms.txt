@@ -1,0 +1,19 @@
+# Moving-source superresolution
+
+An unknown deterministic Hölder centroid travels during a fixed exposure. Given a random schedule of N addressable photons, decide between one point and an equal incoherent pair at a specified separation. For bounded speed the fixed-error separation powers of N are −1/4 for positions, −2/5 for individual measurements with feedback and −1/2 for disjoint interference pairs or arbitrary joint tests.
+
+## Reading routes
+
+- [Main findings](README.md) gives the scope, practical comparison and reproduction command.
+- [Interpretation](science/README.md) explains the bounded-speed example, the regular-grid obstruction and the experimental boundary.
+- [Exact statements](science/model.md) owns the hypotheses, spatial width, path class, risk and limiting regime.
+- [Attaining tests](science/receivers.md) owns the bin counts, pair response, Hermite–Gaussian order statistics, pilot variance and direct measurement test.
+- [Lower bounds](science/converse.md) owns the matching path priors, isolated arrivals, measurement oscillation bound and stopped information argument.
+- [Coherent admission budget](science/budget.md) owns the rule for routing at most B photons to shared quantum processing, the attainable scale and adaptive replacement proof.
+- [Comparisons](references/related-work.md) identifies earlier optical and statistical ingredients. [Bibliography](references/references.bib) gives citation records.
+- [Bridge](learning/BRIDGE.md) translates Tsang’s review to the moving binary experiment. [Milestones](learning/MILESTONES.md) gives the 30-step study sequence.
+- [Finite checks](verification/README.md) explains how to run [the standard-library suite](verification/check.py).
+
+## Interpretation
+
+Keep time labels separate from destructive detections. Average over the schedule for each fixed trajectory before taking the worst case. A stochastic Brownian model, independent pointing jitter and a stationary calibration record would give different experiments. Charge pilots to N. Individual measurements can use arbitrary classical feedback, including reordering. The budget counts all photons admitted to a persistent processor across the exposure. The number in memory simultaneously is a separate resource. The results are fixed-error orders with ideal optics, without a leading constant or an implementation cost claim.
