@@ -4,6 +4,12 @@
 
 Two photons emitted close together nearly share a centroid. Interference tests their spatial agreement directly. An individual receiver can use one photon to aim a measurement on the next, but the first position estimate has noise of its own.
 
+## If only half the photons can interfere
+
+At separation $`4\sigma/\sqrt N`$ and fixed positive speed bound, the best equal-prior success is **61.0600%** in the limit. Compare adjacent photons in arrival order and declare two emitters at the first antisymmetric outcome. Singles can guide the selection of pairs, even across the whole exposure, without improving this limit.
+
+The [pair budget theorem](science/pair-budget.md) gives the limiting success for every pair fraction. We derive the receiver and construct one distribution of allowed paths for both hypotheses. [Superresolution Block Size](https://github.com/GoGoKo699/Superresolution-Block-Size) proves the converse for adaptive measurements with only classical memory between groups.
+
 ## How motion changes resolution
 
 Suppose the centroid can move by at most $`L|t-u|^\alpha`$ between times $`t`$ and $`u`$, with fixed $`L\gt0`$ and $`0\lt\alpha\le1`$. The table gives orders of physical separation at fixed error for a known Gaussian intensity width. Smaller separations mean finer resolution.
