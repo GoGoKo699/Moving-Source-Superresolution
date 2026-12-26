@@ -18,6 +18,12 @@ Halving the target separation in the bounded-speed case changes the power-law ph
 
 The experiment supplies independent uniform arrival times over a unit exposure and one addressable photon per time. The path is fixed before the times are drawn. Under the two-source hypothesis the points are equally bright, mutually incoherent and separated by a specified distance $`d`$. The guarantees hold in the worst case over allowed paths. They assume ideal timing, optical access and, for interference, synchronization. All alignment photons count.
 
+## How many photons must interfere?
+
+For bounded speed, a number proportional to the total photon count must participate in coherent processing to reach the joint limit. Disjoint pairs suffice. The [processor budget theorem](science/budget.md) allows adaptive routing and counts admissions across the exposure. It places no lower bound on simultaneous memory size.
+
+To use individual photons, divide the exposure into short bins, estimate the position from half of each usable bin and sort the remaining photons into spatial modes about that estimate. Subtract the known pilot noise and combine the bin results to decide between one point and two.
+
 ## Read the science
 
 - [Experiment and resolution theorem](science/model.md) defines the three receiver classes and the order of the worst-case and time averages.
