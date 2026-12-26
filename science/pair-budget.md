@@ -91,14 +91,14 @@ bounding the largest centered count by the Euclidean norm gives $`\mathbb E R\le
 
 ## Why the singles cannot recover a second signal
 
-The [adaptive converse in Superresolution Block Size](https://github.com/GoGoKo699/Superresolution-Block-Size/blob/main/science/lipschitz.md) proves the next two steps. Its proof takes the full classical history into account.
+The [adaptive converse in Superresolution Block Size](https://github.com/GoGoKo699/Superresolution-Block-Size/blob/eab9df568f261d91627ef57242f35b3cb159fdea/science/lipschitz.md) proves the next two steps. Its proof takes the full classical history into account.
 
 1. After averaging the path, refreshing the relevant knots independently **between** measurements changes the whole record by vanishing total variation. Within each pair both photons still see the same path. The bound depends on the visit count above.
 2. In each fresh group with interpolation rows $`H`$, the informative spatial orders can be simulated by Poisson counts. Their means are $`(\lambda_j+u)/N`$, where $`u=0,1`$ and the $`\lambda_j`$ are the eigenvalues of $`A^2HH^{\mathsf T}`$. At least one eigenvalue is at least $`A^2/2`$. Removing the signal from that count costs at most $`1/A`$ in total variation over the whole exposure.
 
 A single then provides only background. A pair has at most one count left, and its background can be generated without knowing the hypothesis. Give the simulator $`P`$ independent signal counts of mean $`u/N`$ in advance. It spends one whenever a pair is requested. Under one source they all vanish. Under two sources they all vanish with probability $`e^{-P/N}`$. No decision based on the simulated record can improve on observing those counts directly.
 
-Take the photon limit at fixed $`A`$, then let $`A`$ grow. This proves the upper bound and explains why feedback cannot recover the lost factor of two in the exponent. The [timing refinement](https://github.com/GoGoKo699/Superresolution-Block-Size/blob/main/science/lipschitz.md#when-long-gaps-cost-information) shows why a requirement to use long gaps for a positive fraction of pairs loses information.
+Take the photon limit at fixed $`A`$, then let $`A`$ grow. This proves the upper bound and explains why feedback cannot recover the lost factor of two in the exponent. The [timing refinement](https://github.com/GoGoKo699/Superresolution-Block-Size/blob/eab9df568f261d91627ef57242f35b3cb159fdea/science/lipschitz.md#when-long-gaps-cost-information) shows why a requirement to use long gaps for a positive fraction of pairs loses information.
 
 ## Why positive speed matters
 
