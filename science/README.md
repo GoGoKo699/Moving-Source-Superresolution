@@ -8,6 +8,7 @@ Imagine a telescope with an accurate clock and an uncertain pointing direction. 
 2. The [receivers](receivers.md) convert short time gaps into either an interference test or a local alignment measurement. The same section derives a position-only benchmark.
 3. The [converse](converse.md) hides the separation from each one-photon marginal. It bounds a receiver that can adapt both its measurement and the order in which it reads photons.
 4. The [processor budget](budget.md) allows a mixture of the two strategies, including adaptive routing. It quantifies how many photons must be available for quantum processing across arrivals.
+5. [Success with a limited number of pairs](pair-budget.md) changes the score to equal priors at the worst common path. It counts pairs on each history and derives the limiting constant without quantum memory between measurements.
 
 ## A worked example at bounded speed
 

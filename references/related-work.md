@@ -82,3 +82,7 @@ bound within this family.
   exponent lies outside the scope of this comparison.
 
 The [BibTeX bibliography](references.bib) lists the research papers.
+
+## Adaptive pairs with a speed bound
+
+The [pair budget theorem](../science/pair-budget.md) uses the [posterior comparison](https://github.com/GoGoKo699/Superresolution-Block-Size/blob/c1a6c9d01c78a2d1d3ad2c71ea7d25f33e274bc8/science/redraw.md) and [spatial order reduction](https://github.com/GoGoKo699/Superresolution-Block-Size/blob/c1a6c9d01c78a2d1d3ad2c71ea7d25f33e274bc8/science/limit.md) from Superresolution Block Size. That work assumes Brownian motion on a regular clock. A bounded-speed path sampled at random times calls for a different construction. Here a knot can influence a growing number of observations, and both hypotheses must use the same prior. The [adaptive proof](https://github.com/GoGoKo699/Superresolution-Block-Size/blob/main/science/lipschitz.md) controls that reuse.

@@ -1,7 +1,8 @@
 """Deterministic numerical checks for the time-tagged Gaussian imaging model."""
 
-from itertools import product
-from math import ceil, cos, exp, expm1, fsum, isclose, log, log1p, pi, sin, sqrt
+from itertools import combinations_with_replacement, product
+from math import (ceil, cos, exp, expm1, factorial, fsum, isclose, log,
+                  log1p, pi, prod, sin, sinh, sqrt)
 import unittest
 
 KAPPA = 1 / 8
@@ -188,6 +189,69 @@ class ImagingChecks(unittest.TestCase):
             self.close(average(weights), mean)
             self.close(average((w - mean)**2 for w in weights), 2 * mean * (1 - 1 / bins))
             self.close(average(pairs), n / 2 - bins * (1 - (1 - 2 / bins)**n) / 4)
+
+    def test_pair_budget_and_silence(self):
+        sigma = 1.37
+        for n in range(16, 32):
+            # One pair per complete quartet, with either rank gap.
+            for gap in (1, 2):
+                pairs = [(i, i + gap) for i in range(0, n - 3, 4)]
+                labels = {i for pair in pairs for i in pair}
+                self.assertEqual(len(labels), 2 * len(pairs))
+                self.assertTrue(len(labels) <= n // 2 < len(labels) + 2)
+            d = 4 * sigma / sqrt(n)
+            for delta in (0, sigma / n, -3 * sigma / n):
+                click = average(swap_probability(delta + (a - b) * d / 2, sigma)
+                                for a, b in product((-1, 1), repeat=2))
+                centered = -expm1(-4 / n) / 4
+                self.assertLessEqual(abs(click - centered), delta**2 / (8 * sigma**2) + 1e-14)
+                self.assertLessEqual(swap_probability(delta, sigma), delta**2 / (8 * sigma**2))
+        for n in range(10_000_000, 10_000_004):
+            # Opposite emitters give Poisson relative order with mean 2/n.
+            click = 0.5 * exp(-2 / n) * sinh(2 / n)
+            success = 1 - exp((n // 4) * log1p(-click)) / 2
+            self.close(success, 1 - exp(-0.25) / 2, 1e-7)
+
+    def test_uniform_rank_gaps(self):
+        # Uniform spacings are exchangeable. The first one or two sum to
+        # an order statistic. Integrate 2t times its binomial survival law.
+        steps = 2048
+        for n, gap in product((5, 8, 17, 31), (1, 2)):
+            def integrand(t):
+                survival = (1 - t)**n
+                if gap == 2:
+                    survival += n * t * (1 - t)**(n - 1)
+                return 2 * t * survival
+            moment = fsum((4 if i % 2 else 2) * integrand(i / steps)
+                          for i in range(1, steps)) / (3 * steps)
+            self.close(moment, gap * (gap + 1) / ((n + 1) * (n + 2)))
+
+    def test_signed_knots_and_visits(self):
+        sigma, amplitude_scale, speed = 1.3, 1.5, 14
+        for n in (5, 12):
+            height = 2 * sigma * amplitude_scale / sqrt(n)
+            bins = int(speed / (2 * height))
+            paths = list(product((-height, height), repeat=bins + 1))
+            for path in paths:
+                for a, b in zip(path, path[1:]):
+                    self.assertLessEqual(bins * abs(b - a), speed)
+            for t in (0, 0.25, 0.5, 0.9, 1):
+                values = [(1 - t) * p[1] + t * p[2] for p in paths]
+                self.close(average(values), 0)
+                variance = average((v / height)**2 for v in values)
+                self.close(variance, (1 - t)**2 + t**2)
+                self.assertGreaterEqual(variance, 0.5)
+            # Count every assignment by its sorted list of occupied cells.
+            total = weighted = 0
+            for cells in combinations_with_replacement(range(bins), n):
+                counts = [cells.count(j) for j in range(bins)]
+                multiplicity = factorial(n) // prod(factorial(c) for c in counts)
+                loads = [a + b for a, b in zip([0] + counts, counts + [0])]
+                self.assertEqual(sum(loads), 2 * n)
+                total += multiplicity
+                weighted += multiplicity * max(loads)
+            self.assertEqual(total, bins**n)
+            self.assertLessEqual(weighted / total, 2 * (n / bins + sqrt(n)))
 
     def test_rate_predictions_against_exact_expected_counts(self):
         # Fix sigma = 1 and L = kappa. Exponents in column order are for

@@ -6,7 +6,7 @@ From the repository root, run the following command with Python 3.9 or newer.
 python3 -B verification/check.py
 ```
 
-The twelve checks use the Python standard library, deterministic quadrature and
+The fifteen checks use the Python standard library, deterministic quadrature and
 finite enumeration. They require no downloads or random seeds. A successful
 run ends with `OK`. To isolate the check of the common alignment estimate, run
 
@@ -15,7 +15,8 @@ python3 -B verification/check.py ImagingChecks.test_shared_pilot_and_count_varia
 ```
 
 The calculations check specific identities in the [model](../science/model.md),
-[receivers](../science/receivers.md) and [converse](../science/converse.md).
+[receivers](../science/receivers.md), [converse](../science/converse.md) and
+[pair budget](../science/pair-budget.md).
 The general minimax statements depend on the proofs in those files.
 
 ## What the checks compare
@@ -34,6 +35,9 @@ The general minimax statements depend on the proofs in those files.
 | Two-photon information | In the zero-delay limit compare an adaptive three-outcome measurement with the spatial swap test. Halving the separation reduces the null-to-alternative relative entropy by factors close to 16 and 4, respectively, for these two examples. |
 | Adaptive admission | Evaluate the classical affinity of a two-step [processor](../science/budget.md) with an outcome-dependent admission. Check both the weighted inequality and the hard cap, allowing roundoff of 1e-14. |
 | Regular grid | Enumerate signed [grid paths](../science/README.md#why-an-evenly-spaced-clock-can-lose-information) for three sizes and three smoothness values. Compare a product kernel with the full path average and check the motion bound to 1e-14. |
+| Pair budget | Check one disjoint pair per complete quartet for both rank gaps. Average the SWAP response over all four source labels and bound its change under drift. Use the probability of odd relative order to recover 0.6105996085 to within 1e-7 at ten million photons and the next three counts. |
+| Random gaps | Integrate the binomial survival function of the first two order statistics to check the second moments of the Beta spacings for adjacent photons and photons with one intervening arrival. |
+| Signed knots | Enumerate the linear paths to check their slope and variance. Weight cell occupancies by their multinomial counts to check the expected maximum number of photons touching one knot. |
 
 ## Two details that affect the result
 

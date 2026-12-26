@@ -1,38 +1,38 @@
 # Thirty milestones for resolving a moving pair
 
-The first 12 milestones build the optical and statistical language needed to describe one exposure. The next 18 follow the receivers, the limits on possible observations and the resource tradeoff. The second phase takes more space because constructing a test and ruling out every stronger test require different arguments.
+The first 12 milestones build the optical and statistical language of one exposure. The next 18 follow the receivers and their limits, ending with a sharp decision probability for a budget of pairs.
 
-Section numbers refer to Mankei Tsang’s [review](https://arxiv.org/pdf/1906.02064), version 2, as mapped in the [bridge](BRIDGE.md). Each entry names the earlier ideas it uses and a place to check the argument.
+Section numbers refer to the [review by Lvovsky and colleagues](https://arxiv.org/html/2605.10767v2), arXiv:2605.10767v2, as mapped in the [bridge](BRIDGE.md). Each entry names the earlier ideas it uses and a place to check the argument.
 
 ## Background and preliminaries
 
 ### M01 · What does the detector see from one point?
 
-Distinguish a normalized spatial amplitude from its intensity. Recover the width of a position measurement by squaring the Gaussian. Start with Sec. I and the [optical experiment](../science/model.md#the-optical-experiment).
+Distinguish a normalized spatial amplitude from its intensity. Recover the width of a position measurement by squaring the Gaussian. Start with §2.2.1 and the [optical experiment](../science/model.md#the-optical-experiment).
 
 ### M02 · What does incoherence remove?
 
-Use M01 to form the equally weighted sum of two density operators. Explain why interference between the two candidate emitters is absent even when their images overlap. See Sec. V and the [input states](../science/model.md#the-optical-experiment).
+Use M01 to form the equally weighted sum of two density operators. Explain why interference between the two candidate emitters is absent even when their images overlap. See §2.3 and the [input states](../science/model.md#the-optical-experiment).
 
 ### M03 · Why is the width sensitive to squared distance?
 
-Use M02 to average two shifted position laws. Separate the optical variance from the variance of the source label. Relate Sec. VII.A to the [position statistic](../science/receivers.md#direct-imaging).
+Use M02 to average two shifted position laws. Separate the optical variance from the variance of the source label. Relate §2.2.2 to the [position statistic](../science/receivers.md#direct-imaging).
 
 ### M04 · What can a mode sorter detect?
 
-Use M01–M02 to identify a mode with zero probability at perfect alignment. Relate translation amplitude to the probability of a nonzero order. See Secs. IV–V and the [aligned test](BRIDGE.md#from-light-in-a-dark-mode-to-a-decision).
+Use M01–M02 to identify a mode with zero probability at perfect alignment. Relate translation amplitude to the probability of a nonzero order. Compare §§2.2.2 and 3.4.1 with the [aligned test](BRIDGE.md#from-light-in-a-dark-mode-to-a-decision).
 
 ### M05 · Why measure the whole order?
 
-From M04, read the displaced Gaussian coefficients as a Poisson distribution. Recover the exact squared offset from its mean even for a poor alignment. See Sec. IV and the [individual receiver](../science/receivers.md#individual-photons-with-classical-feedforward).
+From M04, read the displaced Gaussian coefficients as a Poisson distribution. Recover the exact squared offset from its mean even for a poor alignment. Verify the calculation in the [individual receiver](../science/receivers.md#individual-photons-with-classical-feedforward).
 
 ### M06 · What does a coincidence measure?
 
-Use M01–M02 to relate the swap expectation to squared overlap. Explain why two identical spatial photons have no antisymmetric component. See Sec. VI.G and [pair interference](../science/receivers.md#pair-interference).
+Use M01–M02 to relate the swap expectation to squared overlap. Explain why two identical spatial photons have no antisymmetric component. See the [overlap calculation](BRIDGE.md#what-changes-when-photons-can-meet) and [pair interference](../science/receivers.md#pair-interference).
 
 ### M07 · What information comes with the clock?
 
-Use M02 to distinguish the time of a photon from its hidden emitter label. Explain conditioning on a fixed count and why the spatial state must survive labeling. Compare Sec. III with the [timing assumptions](../science/model.md#the-optical-experiment).
+Use M02 to distinguish the time of a photon from its hidden emitter label. Explain conditioning on a fixed count and why the spatial state must survive labeling. Read the [timing assumptions](../science/model.md#the-optical-experiment).
 
 ### M08 · What does a motion bound guarantee?
 
@@ -40,7 +40,7 @@ Use M07 to turn an upper bound on a time gap into one on displacement. Distingui
 
 ### M09 · Which errors define resolution?
 
-Use M03, M04 and M08 to pose a two-decision experiment. Identify the path supremum and the time average, then explain why the order matters. Compare Secs. II–III with [receivers and risk](../science/model.md#receivers-and-risk).
+Use M03, M04 and M08 to pose a two-decision experiment. Identify the path supremum and the time average, then explain why the order matters. Compare §2.1.2 with [receivers and risk](../science/model.md#receivers-and-risk).
 
 ### M10 · How does indistinguishability limit a test?
 
@@ -48,7 +48,7 @@ From M09, bound the sum of the two errors by comparing the same decision event u
 
 ### M11 · What may a receiver remember?
 
-Use M05–M07 to distinguish a stored position estimate from a stored spatial state. Decide which resources are needed for an optical comparison after a delay. See Sec. VI.G and the [processor interface](../science/budget.md#interface-and-theorem).
+Use M05–M07 to distinguish a stored position estimate from a stored spatial state. Decide which resources are needed for an optical comparison after a delay. See the [processor interface](../science/budget.md#interface-and-theorem).
 
 ### M12 · What must a fair comparison hold fixed?
 
@@ -66,7 +66,7 @@ From M13, count disjoint pairs and ordered pairs in a bin. Explain why the count
 
 ### M15 · Do enough pairs occur reliably?
 
-Use M14 to distinguish expected counts from a guarantee on error. Derive the covariance of two collision indicators that share one index. Contrast sparse and dense bins in the [count bounds](../science/receivers.md#how-many-comparisons-are-available).
+Use M14 to distinguish expected counts from a guarantee on error. Derive the covariance of two collision indicators that share one index. Compare sparse and dense bins in the [count bounds](../science/receivers.md#how-many-comparisons-are-available).
 
 ### M16 · When is a coincidence convincing?
 
@@ -114,18 +114,18 @@ Use M24–M25 to separate the information gained about local motion from evidenc
 
 ### M27 · Which stationary limits remain unavoidable?
 
-From M20–M21, M23 and M26, combine a known-center lower bound with the random-path obstruction. Locate the two smoothness transitions and the separate stationary case in [the theorem](../science/model.md#reading-the-powers).
+From M20–M21, M23 and M26, combine a known-center lower bound with the random-path obstruction. Locate the two smoothness transitions and the separate stationary case in [the theorem](../science/model.md#reading-the-powers). Then use M08 and M22 to draw a path through independent emitter positions on a [regular clock](../science/README.md#why-an-evenly-spaced-clock-can-lose-information). Why would the same construction using observed random times violate the model?
 
 ### M28 · How much quantum processing is enough?
 
-Use M11, M16 and M26. Follow a routed photon through the comparison with a centered input, then explain why the fidelity penalty accumulates only on admitted photons. Check the [processor budget](../science/budget.md).
+Use M11, M16 and M26. Follow a routed photon through the comparison with a centered input, then explain why the fidelity penalty accumulates only on admitted photons. Check the [processor budget](../science/budget.md). Combine M21 and M27 to predict how the separation scale changes with the budget in the [bounded-speed example](../science/README.md#a-worked-example-at-bounded-speed).
 
-### M29 · Can regular timing hurt?
+### M29 · What does half an exposure buy in pairs?
 
-Use M08, M15 and M22 to construct a single path through independent apparent emitter positions at regular times. Explain why choosing the same path after observing random times violates the experiment. See [the grid comparison](../science/README.md#why-an-evenly-spaced-clock-can-lose-information).
+Use M06, M08–M09 and M16. At full separation $`4\sigma/\sqrt N`$, average the two correct-decision probabilities at one common Lipschitz path before taking the worst case. With only classical feedback, turn $`\lfloor N/2\rfloor`$ paired photons into $`\lfloor N/4\rfloor`$ comparisons. Derive the [adjacent-pair success](BRIDGE.md#how-many-clicks-fit-in-a-half-exposure-budget) and check why a rank gap of two works too.
 
-### M30 · Which resource changes the exponent?
+### M30 · Could adaptive singles guide better pairs?
 
-Bring M21 and M27–M29 together in the [bounded-speed example](../science/README.md#a-worked-example-at-bounded-speed). Predict the resolution for three measurement classes and an intermediate admission budget. State which timing, alignment and storage assumptions make the prediction meaningful.
+Combine M10, M23–M25 and M29. Explain why the two different priors in M22 cannot establish the new score. Draw one common path with independent signs at the knots, bound visits by interval occupancy and trace how much of the local information can be reused. In the [pair budget proof](../science/pair-budget.md), identify the single useful Poisson count available per pair and explain the strict loss for mandatory time gaps of at least $`c/\sqrt N`$ with fixed $`c\gt0`$.
 
 [Return to the scientific account](../science/README.md) · [Reproduce the checks](../verification/README.md)
