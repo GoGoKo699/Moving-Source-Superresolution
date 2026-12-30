@@ -85,3 +85,6 @@ example and 0.2% for the swap test because they compare finite separations
 with leading powers. Coincident timestamps have probability zero under the
 continuous sampling law. The zero-delay check isolates the measurement
 mechanism and supplies no estimate of the frequency of usable pairs.
+
+
+Run [the what rounded timestamps erase check](../verification/check_rounded_times.py) with `python3 -B verification/check_rounded_times.py` from the root. The example tests the formulas in [the derivation](../science/rounded-times.md).

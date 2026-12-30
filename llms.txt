@@ -19,3 +19,6 @@ An unknown deterministic Hölder centroid travels during a fixed exposure. Given
 ## Interpretation
 
 Keep time labels separate from destructive detections. Average over the schedule for each fixed trajectory before taking the worst case. A stochastic Brownian model, independent pointing jitter and a stationary calibration record would give different experiments. Charge pilots to N. Individual measurements can use arbitrary classical feedback, including reordering. The budget counts all photons admitted to a persistent processor across the exposure. The number in memory simultaneously is a separate resource. The original fixed-error results are orders. The separate pair-budget theorem gives an equal-prior limiting constant for fixed positive speed bounds.
+
+
+**[What rounded timestamps erase](science/rounded-times.md)** — With Lipschitz speed L and equal time bins of width h, the separation scale for constant error becomes max{σ/√N, Lh}. Below Lh/2 even the entire optical experiment can be identical.

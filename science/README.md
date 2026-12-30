@@ -41,3 +41,6 @@ The count $`N`$ refers to available spatial registers with preserved timing labe
 The individual construction assumes a recenterable sorter resolving the full Hermite–Gaussian order and a calibrated point-spread width. Its converse allows any one-use individual measurement, including a more sophisticated sorter. Neither result prices detector fabrication or classical processing. The exponent $`\alpha=1/2`$ denotes a deterministic Hölder class with a fixed constant. An ordinary Brownian trajectory almost surely lacks that bound.
 
 [Related work](../references/related-work.md) · [Finite checks](../verification/README.md) · [Learning bridge](../learning/BRIDGE.md)
+
+
+**[What rounded timestamps erase](../science/rounded-times.md)** — With Lipschitz speed L and equal time bins of width h, the separation scale for constant error becomes max{σ/√N, Lh}. Below Lh/2 even the entire optical experiment can be identical.

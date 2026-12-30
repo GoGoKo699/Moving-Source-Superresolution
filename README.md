@@ -4,6 +4,9 @@
 
 Two photons emitted close together nearly share a centroid. Interference tests their spatial agreement directly. An individual receiver can use one photon to aim a measurement on the next, but the first position estimate has noise of its own.
 
+
+**[What rounded timestamps erase](science/rounded-times.md)** — With Lipschitz speed L and equal time bins of width h, the separation scale for constant error becomes max{σ/√N, Lh}. Below Lh/2 even the entire optical experiment can be identical.
+
 ## If only half the photons can interfere
 
 At separation $`4\sigma/\sqrt N`$ and fixed positive speed bound, the best equal-prior success is **61.0600%** in the limit. Compare adjacent photons in arrival order and declare two emitters at the first antisymmetric outcome. Singles can guide the selection of pairs, even across the whole exposure, without improving this limit.
