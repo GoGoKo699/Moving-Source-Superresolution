@@ -129,3 +129,6 @@ Use M06, M08–M09 and M16. At full separation $`4\sigma/\sqrt N`$, average the 
 Combine M10, M23–M25 and M29. Explain why the two different priors in M22 cannot establish the new score. Draw one common path with independent signs at the knots, bound visits by interval occupancy and trace how much of the local information can be reused. In the [pair budget proof](../science/pair-budget.md), identify the single useful Poisson count available per pair and explain the strict loss for mandatory time gaps of at least $`c/\sqrt N`$ with fixed $`c\gt0`$.
 
 [Return to the scientific account](../science/README.md) · [Reproduce the checks](../verification/README.md)
+
+
+**Apply the final milestone.** Construct two continuous paths that agree in every time bin after averaging over the emitter label. [Check the argument](../science/rounded-times.md).
