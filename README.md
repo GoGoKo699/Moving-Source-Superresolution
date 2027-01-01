@@ -52,6 +52,12 @@ python3 verification/check.py
 
 The checks test optical probabilities and finite statistical identities. The bounds for arbitrary receivers rely on the proofs.
 
+## How many exact timestamps offset a coarse camera clock?
+
+With M precisely timed photons among N, the optimal separation for a moving Gaussian source has order max(σ/√N, min(Lh,σ/√M)) when the other arrivals reveal bins of width h.
+
+[Derivation](science/partial-timing.md) · [Worked connection](learning/BRIDGE.md) · [Finite check](verification/check_partial_timing.py)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

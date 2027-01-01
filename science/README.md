@@ -44,3 +44,7 @@ The individual construction assumes a recenterable sorter resolving the full Her
 
 
 **[What rounded timestamps erase](../science/rounded-times.md)** — With Lipschitz speed L and equal time bins of width h, the separation scale for constant error becomes max{σ/√N, Lh}. Below Lh/2 even the entire optical experiment can be identical.
+
+## [How many exact timestamps offset a coarse camera clock?](partial-timing.md)
+
+With M precisely timed photons among N, the optimal separation for a moving Gaussian source has order max(σ/√N, min(Lh,σ/√M)) when the other arrivals reveal bins of width h.
