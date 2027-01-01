@@ -88,3 +88,7 @@ mechanism and supplies no estimate of the frequency of usable pairs.
 
 
 Run [the what rounded timestamps erase check](../verification/check_rounded_times.py) with `python3 -B verification/check_rounded_times.py` from the root. The example tests the formulas in [the derivation](../science/rounded-times.md).
+
+## How many exact timestamps offset a coarse camera clock?
+
+From the project root run `python3 verification/check_partial_timing.py` with assertions enabled. Expect `OK` on the final line. The [derivation](../science/partial-timing.md) explains the finite example and its limits.

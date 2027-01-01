@@ -47,3 +47,9 @@ At $`d=4\sigma/\sqrt N`$, the stationary alternative clicks with probability $`(
 Could the remaining singles guide better comparisons? The [pair budget proof](../science/pair-budget.md) uses one random path distribution under both hypotheses. It bounds how much information about a local displacement can be reused. Even adaptive choices leave at most one useful rare count per pair. With a cap of $`P`$ pairs the best success is $`1-e^{-P/N}/2+o(1)`$. Pairing only the first and third arrivals in each successive group of four also attains the limit with the same budget. Requiring every pair to span at least $`c/\sqrt N`$ in time for fixed $`c\gt0`$ forces a strict loss. Rank distance alone does not determine the time gap.
 
 [Follow the 30 milestones](MILESTONES.md) · [Compare regular and random clocks](../science/README.md#why-an-evenly-spaced-clock-can-lose-information)
+
+## How many exact timestamps offset a coarse camera clock?
+
+Suppose the timestamp bin shrinks by a factor of two. Matching that improvement through the precisely timed sample requires four times as many exact timestamps, until the full photon count limits either route.
+
+[Follow the argument](../science/partial-timing.md) · [Check the example](../verification/check_partial_timing.py)
